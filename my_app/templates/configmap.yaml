@@ -1,0 +1,12 @@
+{{- if .Values.nginxConfig.enabled -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "my_app.fullname" . }}-nginx-conf
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "my_app.labels" . | nindent 4 }}
+data:
+  nginx.conf: |
+{{ .Values.nginxConfig.conf | indent 4 }}
+{{- end }}
